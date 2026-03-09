@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ALFATRAF — трафик, Telegram-боты и воронки для крипто-проектов</title>
+  <meta
+    name="description"
+    content="ALFATRAF — трафик, Telegram-боты и воронки для крипто-проектов. Привлекаем аудиторию из соцсетей, переводим в Telegram, прогреваем через бота и строим систему конверсии."
+  />
+  <meta name="theme-color" content="#0A0A0C" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2124593531676935');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2124593531676935&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    :root{
+      --bg:#0A0A0C;
+      --bg2:#0F0F14;
+      --text:#F4F2EE;
+      --muted:rgba(244,242,238,.74);
+      --muted2:rgba(244,242,238,.56);
+      --gold:#C6A15B;
+      --gold2:#F3D38A;
+      --line:rgba(198,161,91,.16);
+      --line-2:rgba(243,211,138,.28);
+      --shadow:0 24px 90px rgba(0,0,0,.62);
+      --radius:20px;
+      --radius2:14px;
+      --max:1140px;
+      --safeTop: env(safe-area-inset-top, 0px);
+      --safeBottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: dark;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; scroll-behavior:smooth; }
+
+    body{
+      margin:0;
+      color:var(--text);
+      font:16px/1.58 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 800px at 75% 8%, rgba(198,161,91,.13), transparent 55%),
+        radial-gradient(900px 700px at 10% 84%, rgba(198,161,91,.09), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+      padding-bottom: var(--safeBottom);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    .container{ width:min(var(--max), 92vw); margin:0 auto; }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(10,10,12,.64);
+      border-bottom:1px solid var(--line);
+      padding-top: var(--safeTop);
+    }
+
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      min-height:68px;
+      padding:12px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:200px;
+    }
+
+    .logo-wrap{
+      width:38px;height:38px;
+      border-radius:12px;
+      border:1px solid rgba(243,211,138,.30);
+      background:
+        radial-gradient(60% 60% at 30% 20%, rgba(243,211,138,.55), transparent 60%),
+        linear-gradient(135deg, rgba(198,161,91,.95), rgba(198,161,91,.14));
+      box-shadow:0 10px 30px rgba(198,161,91,.16);
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+    }
+
+    .logo-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      filter:drop-shadow(0 6px 18px rgba(0,0,0,.35));
+    }
+
+    .logo-fallback{
+      font-weight:900;
+      color:rgba(255,255,255,.9);
+      font-size:16px;
+      user-select:none;
+    }
+
+    .brand b{
+      font-weight:800;
+      letter-spacing:.04em;
+    }
+
+    .brand small{
+      display:block;
+      margin-top:2px;
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted2);
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    nav a{
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      padding:10px 10px;
+      border-radius:999px;
+      transition:.18s ease;
+      white-space:nowrap;
+    }
+
+    nav a:hover{
+      color:var(--text);
+      background:rgba(198,161,91,.08);
+    }
+
+    .cta{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:44px;
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid rgba(198,161,91,.32);
+      background:rgba(18,18,26,.45);
+      color:var(--text);
+      font-size:12px;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      white-space:nowrap;
+      transition:.18s ease;
+      box-shadow:0 10px 40px rgba(0,0,0,.35);
+    }
+
+    .btn:hover{
+      transform:translateY(-1px);
+      border-color:rgba(243,211,138,.55);
+      box-shadow:0 16px 60px rgba(0,0,0,.5);
+    }
+
+    .btn:active{ transform:translateY(0) scale(.99); }
+
+    .btn-primary{
+      border-color:rgba(243,211,138,.45);
+      background:
+        radial-gradient(80% 160% at 50% 0%, rgba(243,211,138,.18), transparent 55%),
+        linear-gradient(180deg, rgba(198,161,91,.18), rgba(18,18,26,.28));
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn-primary:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:linear-gradient(90deg, transparent, rgba(243,211,138,.35), transparent);
+      transform:translateX(-60%);
+      transition:.55s ease;
+      pointer-events:none;
+    }
+
+    .btn-primary:hover:before{ transform:translateX(60%); }
+
+    .btn-ghost{
+      border-color:rgba(198,161,91,.18);
+      background:rgba(18,18,26,.25);
+      color:var(--muted);
+    }
+
+    .btn-ghost:hover{ color:var(--text); }
+
+    .menu-btn{
+      display:none;
+      min-height:44px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(198,161,91,.22);
+      background:rgba(18,18,26,.30);
+      color:var(--text);
+      font-size:12px;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+    }
+
+    .hero{
+      position:relative;
+      padding:62px 0 28px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border:1px solid rgba(198,161,91,.22);
+      border-radius:999px;
+      background:rgba(18,18,26,.25);
+      color:rgba(243,211,138,.92);
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+
+    .dot{
+      width:7px; height:7px;
+      border-radius:999px;
+      background:rgba(243,211,138,.9);
+      box-shadow:0 0 24px rgba(243,211,138,.45);
+    }
+
+    h1{
+      margin:16px 0 14px;
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      font-weight:700;
+      line-height:1.02;
+      letter-spacing:.01em;
+      font-size:clamp(36px, 4.4vw, 60px);
+    }
+
+    .lead{
+      margin:0 0 18px;
+      max-width:65ch;
+      color:var(--muted);
+      font-size:17px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .microtrust{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      color:var(--muted2);
+      font-size:13px;
+    }
+
+    .microtrust span{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(18,18,26,.18);
+    }
+
+    .check{
+      width:16px; height:16px;
+      border-radius:6px;
+      border:1px solid rgba(243,211,138,.28);
+      background:rgba(198,161,91,.20);
+      display:inline-grid;
+      place-items:center;
+      color:rgba(243,211,138,.95);
+      font-size:12px;
+      font-weight:900;
+      line-height:1;
+    }
+
+    .hero-panel,
+    .card,
+    .step,
+    .case-card,
+    .cta-block{
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:rgba(18,18,26,.28);
+      box-shadow:0 18px 70px rgba(0,0,0,.30);
+    }
+
+    .hero-panel{
+      border-radius:calc(var(--radius) + 4px);
+      padding:22px;
+      min-height:100%;
+      background:
+        radial-gradient(900px 420px at 20% 0%, rgba(243,211,138,.14), transparent 55%),
+        linear-gradient(180deg, rgba(18,18,26,.38), rgba(10,10,12,.32));
+    }
+
+    .hero-panel:before,
+    .card:before,
+    .step:before,
+    .case-card:before,
+    .cta-block:before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:radial-gradient(circle at 30% 30%, rgba(243,211,138,.10), transparent 50%);
+      filter:blur(18px);
+      opacity:.72;
+      pointer-events:none;
+    }
+
+    .hero-panel > *,
+    .card > *,
+    .step > *,
+    .case-card > *,
+    .cta-block > *{
+      position:relative;
+    }
+
+    .hero-mini{
+      display:grid;
+      gap:12px;
+    }
+
+    .mini-box{
+      padding:16px;
+      border-radius:16px;
+      border:1px solid rgba(198,161,91,.14);
+      background:rgba(18,18,26,.18);
+    }
+
+    .mini-box strong{
+      display:block;
+      margin-bottom:6px;
+      font-size:14px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:rgba(243,211,138,.9);
+    }
+
+    .mini-box p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    section{ padding:42px 0; }
+
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    h2{
+      margin:0;
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      font-weight:700;
+      line-height:1.1;
+      letter-spacing:.01em;
+      font-size:clamp(24px, 2.7vw, 36px);
+    }
+
+    .sub{
+      margin:8px 0 0;
+      color:var(--muted);
+      max-width:72ch;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+
+    .card{
+      border-radius:var(--radius);
+      padding:18px;
+      min-height:138px;
+    }
+
+    .kicker{
+      margin:0 0 10px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:rgba(243,211,138,.9);
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+
+    .kicker:before{
+      content:"";
+      width:10px; height:10px;
+      border-radius:5px;
+      background:rgba(243,211,138,.22);
+      border:1px solid rgba(243,211,138,.35);
+      box-shadow:0 0 22px rgba(243,211,138,.18);
+    }
+
+    .card h3,
+    .case-card h3{
+      margin:0 0 8px;
+      font-size:17px;
+      font-weight:700;
+      letter-spacing:.01em;
+    }
+
+    .card p,
+    .case-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .step{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      min-height:112px;
+      padding:16px;
+      border-radius:var(--radius);
+      background:rgba(18,18,26,.22);
+    }
+
+    .step-num{
+      width:36px; height:36px;
+      border-radius:14px;
+      border:1px solid rgba(243,211,138,.28);
+      background:rgba(198,161,91,.12);
+      display:grid;
+      place-items:center;
+      color:rgba(243,211,138,.92);
+      font-weight:900;
+      flex:0 0 auto;
+      box-shadow:0 14px 40px rgba(0,0,0,.35);
+    }
+
+    .step h3{ margin:0 0 4px; font-size:15px; }
+    .step p{ margin:0; color:var(--muted); font-size:14px; }
+
+    .case-card{
+      border-radius:var(--radius);
+      padding:18px;
+      min-height:220px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .case-metric{
+      margin-top:auto;
+      padding-top:12px;
+      border-top:1px solid rgba(198,161,91,.12);
+      color:rgba(243,211,138,.92);
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .case-note{
+      color:var(--muted2);
+      font-size:13px;
+    }
+
+    .cta-block{
+      border-radius:calc(var(--radius) + 6px);
+      padding:26px;
+      background:
+        radial-gradient(900px 420px at 30% 10%, rgba(243,211,138,.18), transparent 55%),
+        radial-gradient(700px 450px at 80% 70%, rgba(198,161,91,.12), transparent 60%),
+        linear-gradient(180deg, rgba(18,18,26,.38), rgba(10,10,12,.30));
+    }
+
+    .cta-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .cta-row p{
+      margin:0;
+      color:var(--muted);
+      max-width:70ch;
+    }
+
+    .small{
+      font-size:12px;
+      color:var(--muted2);
+    }
+
+    details{
+      border-radius:var(--radius2);
+      border:1px solid var(--line);
+      background:rgba(18,18,26,.20);
+      padding:14px;
+      box-shadow:0 14px 50px rgba(0,0,0,.25);
+    }
+
+    details + details{ margin-top:10px; }
+
+    summary{
+      list-style:none;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:6px;
+      font-weight:700;
+    }
+
+    summary::-webkit-details-marker{ display:none; }
+
+    .chev{
+      width:28px; height:28px;
+      border-radius:10px;
+      border:1px solid rgba(198,161,91,.18);
+      background:rgba(10,10,12,.25);
+      display:grid;
+      place-items:center;
+      color:rgba(243,211,138,.9);
+      transition:.2s ease;
+      flex:0 0 auto;
+    }
+
+    details[open] .chev{ transform:rotate(180deg); }
+
+    details p{
+      margin:8px 6px 6px;
+      color:var(--muted);
+      font-size:14px;
+      max-width:82ch;
+    }
+
+    footer{
+      margin-top:12px;
+      padding:26px 0 calc(46px + var(--safeBottom));
+      border-top:1px solid var(--line);
+      color:var(--muted2);
+    }
+
+    .footer-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .drawer{
+      position:fixed;
+      inset:0;
+      z-index:60;
+      display:none;
+      padding:16px;
+      padding-top:calc(16px + var(--safeTop));
+      background:rgba(0,0,0,.55);
+      backdrop-filter:blur(8px);
+    }
+
+    .drawer.open{ display:block; }
+
+    .drawer-card{
+      max-width:560px;
+      margin:0 auto;
+      padding:14px;
+      border-radius:calc(var(--radius) + 8px);
+      border:1px solid rgba(243,211,138,.22);
+      background:rgba(10,10,12,.76);
+      box-shadow:var(--shadow);
+    }
+
+    .drawer-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:6px 6px 10px;
+    }
+
+    .close{
+      width:42px; height:42px;
+      border-radius:14px;
+      border:1px solid rgba(198,161,91,.20);
+      background:rgba(18,18,26,.30);
+      color:var(--text);
+      font-size:20px;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+    }
+
+    .drawer-links a{
+      display:block;
+      margin:10px 0;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(198,161,91,.14);
+      background:rgba(18,18,26,.18);
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+    }
+
+    .drawer-links a:hover{
+      color:var(--text);
+      border-color:rgba(243,211,138,.30);
+    }
+
+    .drawer-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      padding:6px;
+    }
+
+    .drawer-actions .btn{ width:100%; }
+
+    .sticky-cta{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      z-index:55;
+      display:none;
+      padding:10px 12px;
+      padding-bottom:calc(10px + var(--safeBottom));
+      border-top:1px solid var(--line);
+      background:rgba(10,10,12,.72);
+      backdrop-filter:blur(10px);
+    }
+
+    .sticky-cta .btn{ width:100%; }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(10px);
+      transition:.55s ease;
+    }
+
+    .reveal.show{
+      opacity:1;
+      transform:none;
+    }
+
+    @media (max-width: 980px){
+      nav{ display:none; }
+      .menu-btn{ display:inline-flex; }
+      .hero{ padding-top:44px; }
+      .hero-grid{ grid-template-columns:1fr; }
+      .brand{ min-width:unset; }
+    }
+
+    @media (max-width: 560px){
+      .container{ width:min(var(--max), 94vw); }
+      h1{ font-size:clamp(30px, 9vw, 42px); }
+      .lead{ font-size:15px; }
+      .hero-actions .btn{ width:100%; }
+      .grid-2, .grid-3{ grid-template-columns:1fr; }
+      .card, .case-card, .step{ padding:16px; }
+      section{ padding:34px 0; }
+      .cta .btn-primary{ display:none; }
+      .sticky-cta{ display:block; }
+      footer{ padding-bottom:calc(110px + var(--safeBottom)); }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html,body{ scroll-behavior:auto; }
+      .reveal{ opacity:1; transform:none; }
+      .btn, nav a{ transition:none; }
+      .btn:hover{ transform:none; }
+      .btn-primary:before{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <script>
+    window.ALFATRAF_TG = "https://t.me/AlphaTraff_1";
+    window.ALFATRAF_LOGO = "crypto.png";
+  </script>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="ALFATRAF">
+        <span class="logo-wrap" aria-hidden="true">
+          <img id="logoImg" alt="ALFATRAF Logo" />
+          <span class="logo-fallback" id="logoFallback" style="display:none;">A</span>
+        </span>
+        <div>
+          <b>ALFATRAF</b>
+          <small>Crypto Growth Systems</small>
+        </div>
+      </a>
+
+      <nav aria-label="Навигация">
+        <a href="#solutions">Решения</a>
+        <a href="#process">Как работаем</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#who">Для кого</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="cta">
+        <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">Меню</button>
+        <a class="btn btn-primary" data-tg href="#">Получить разбор →</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="drawer-card">
+      <div class="drawer-top">
+        <div class="brand">
+          <span class="logo-wrap" aria-hidden="true" style="width:34px;height:34px;">
+            <img id="logoImg2" alt="ALFATRAF Logo" />
+            <span class="logo-fallback" id="logoFallback2" style="display:none;">A</span>
+          </span>
+          <div>
+            <b>ALFATRAF</b>
+            <small>Crypto Growth Systems</small>
+          </div>
+        </div>
+        <button class="close" id="closeDrawer" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="drawer-links">
+        <a href="#solutions" class="drawerLink">Решения</a>
+        <a href="#process" class="drawerLink">Как работаем</a>
+        <a href="#cases" class="drawerLink">Кейсы</a>
+        <a href="#who" class="drawerLink">Для кого</a>
+        <a href="#faq" class="drawerLink">FAQ</a>
+      </div>
+
+      <div class="drawer-actions">
+        <a class="btn btn-primary" data-tg href="#">Получить разбор →</a>
+        <a class="btn btn-ghost" href="#top">На верх</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-cta">
+    <a class="btn btn-primary" data-tg href="#">Получить разбор в Telegram →</a>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> only for crypto projects</div>
+
+          <h1>Трафик, Telegram-боты и воронки<br />для крипто-проектов</h1>
+
+          <p class="lead">
+            Привлекаем аудиторию из соцсетей, переводим её в Telegram,
+            прогреваем через бота и выстраиваем систему, которая ведёт
+            к подписке, заявке, регистрации или другому целевому действию.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" data-tg href="#">Получить разбор воронки →</a>
+            <a class="btn btn-ghost" href="#cases">Посмотреть кейсы</a>
+          </div>
+
+          <div class="microtrust">
+            <span><span class="check">✓</span> Только crypto-ниша</span>
+            <span><span class="check">✓</span> Трафик + боты + воронки</span>
+            <span><span class="check">✓</span> Фокус на экономике результата</span>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal">
+          <div class="hero-mini">
+            <div class="mini-box">
+              <strong>Что делаем</strong>
+              <p>Строим систему: трафик → Telegram → прогрев → целевое действие.</p>
+            </div>
+
+            <div class="mini-box">
+              <strong>Для кого</strong>
+              <p>Telegram-каналы, трейдинг и аналитика, education, signals, private clubs, crypto services.</p>
+            </div>
+
+            <div class="mini-box">
+              <strong>Что получаете</strong>
+              <p>Архитектуру воронки, гипотезы запуска, сценарий роста и понятную модель масштабирования.</p>
+            </div>
+
+            <div class="mini-box">
+              <strong>Формат старта</strong>
+              <p>Пишете в Telegram, мы разбираем вашу текущую точку и предлагаем рабочий сценарий запуска.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problems">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Почему крипто-проекты не растут системно</h2>
+            <p class="sub">
+              Чаще всего проблема не в бюджете. Проблема — в отсутствии воронки,
+              логики входа и повторяемой модели привлечения.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <p class="kicker">Проблема #1</p>
+            <h3>Хаотичная реклама</h3>
+            <p>Разовые закупки и случайные запуски дают всплеск, но не дают стабильного и прогнозируемого роста.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Проблема #2</p>
+            <h3>Дорогой пользователь</h3>
+            <p>Когда нет прогрева и связки между креативом, входом и Telegram, стоимость результата быстро растёт.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Проблема #3</p>
+            <h3>Нет единой системы</h3>
+            <p>Трафик, бот, контент и конверсия существуют отдельно и не складываются в одну рабочую модель.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solutions">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>ALFATRAF строит систему роста</h2>
+            <p class="sub">
+              Мы не просто запускаем рекламу. Мы собираем инфраструктуру:
+              источник трафика, Telegram-бот, прогрев, аналитика и масштабирование.
+            </p>
+          </div>
+          <a class="btn btn-primary reveal" data-tg href="#">Получить разбор →</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <p class="kicker">Направление</p>
+            <h3>Трафик из соцсетей</h3>
+            <p>Тестируем аудитории, креативы и рекламные связки под крипто-аудиторию. Смотрим не на клики, а на качество входа в воронку.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Направление</p>
+            <h3>Telegram-боты и автоворонки</h3>
+            <p>Создаём ботов, которые квалифицируют, сегментируют, прогревают и передают пользователя на следующий этап без лишней ручной работы.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Направление</p>
+            <h3>Рост и масштабирование</h3>
+            <p>После тестов оставляем сильные связки, улучшаем экономику результата и переводим проект в режим системного роста.</p>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="grid-3">
+          <div class="step reveal">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Определяем цель</h3>
+              <p>Подписка, лид, заявка, регистрация, прогрев или другой сценарий в зависимости от модели проекта.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Проектируем путь</h3>
+              <p>Выбираем, куда вести пользователя: в канал, бота, цепочку прогрева, форму или другой этап воронки.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Собираем рабочую систему</h3>
+              <p>Запускаем тесты, меряем, оптимизируем и строим модель, которую можно масштабировать без хаоса.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="who">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>С какими крипто-проектами мы работаем</h2>
+            <p class="sub">
+              Фокусируемся на проектах, где важны доверие, качество аудитории,
+              прогрев и логика конверсии.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <p class="kicker">Сегмент</p>
+            <h3>Telegram-каналы</h3>
+            <p>Собираем системный поток подписчиков вместо хаотичных рекламных закупок.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Сегмент</p>
+            <h3>Трейдинг и аналитика</h3>
+            <p>Выстраиваем воронки, которые приводят релевантную аудиторию и поддерживают стабильный рост.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Сегмент</p>
+            <h3>Education / mentorship</h3>
+            <p>Создаём путь от первого касания до входа в комьюнити, заявку или следующий этап взаимодействия.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Сегмент</p>
+            <h3>Signals / private clubs</h3>
+            <p>Фокусируемся на качестве аудитории, прогреве и конверсии в следующий шаг, а не только на подписке.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Сегмент</p>
+            <h3>Crypto services</h3>
+            <p>Ведём трафик в Telegram, бота, регистрацию, заявку или другую точку входа под вашу модель.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Сегмент</p>
+            <h3>Комьюнити и launch-проекты</h3>
+            <p>Помогаем системно собирать нужную аудиторию через платный трафик, Telegram и автоворонки.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Как строится система привлечения</h2>
+            <p class="sub">
+              Работаем короткими циклами: аудит → архитектура → тест →
+              аналитика → масштабирование.
+            </p>
+          </div>
+          <a class="btn btn-primary reveal" data-tg href="#">Обсудить проект →</a>
+        </div>
+
+        <div class="grid-2">
+          <div class="step reveal">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Аудит проекта</h3>
+              <p>Разбираем оффер, канал, контент, текущий путь пользователя и существующие источники трафика.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Архитектура воронки</h3>
+              <p>Определяем, куда должен идти трафик: Telegram-канал, бот, прогревающая воронка, заявка или регистрация.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Запуск тестов</h3>
+              <p>Проверяем несколько гипотез по креативам, сегментам аудитории и точкам входа в систему.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">4</div>
+            <div>
+              <h3>Аналитика и улучшение</h3>
+              <p>Смотрим стоимость результата, качество аудитории и поведение внутри воронки, чтобы усиливать сильные решения.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">5</div>
+            <div>
+              <h3>Масштабирование</h3>
+              <p>Оставляем рабочие связки и увеличиваем объём без потери контроля над экономикой и качеством потока.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">6</div>
+            <div>
+              <h3>Системный рост</h3>
+              <p>Проект получает не разовый запуск, а повторяемую модель, на которой можно строить рост дальше.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Анонимные кейсы: как это работает на практике</h2>
+            <p class="sub">
+              Без раскрытия клиентов. Только логика, задача и результат, которые показывают, как мы подходим к росту в крипто-нише.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="case-card reveal">
+            <p class="kicker">Кейс #1</p>
+            <h3>Рост Telegram-канала по крипто-аналитике</h3>
+            <p>Анонимный аналитический канал. Перевели хаотичные закупки рекламы в системное привлечение аудитории из соцсетей.</p>
+            <div class="case-metric">+3200 подписчиков за 30 дней • средняя стоимость около $1.55</div>
+            <div class="case-note">Вывод: канал лучше растёт через систему трафика, а не через случайные размещения.</div>
+          </article>
+
+          <article class="case-card reveal">
+            <p class="kicker">Кейс #2</p>
+            <h3>Telegram-бот для crypto education проекта</h3>
+            <p>Автоматизировали первичный вход, квалификацию и сегментацию аудитории через Telegram-бота.</p>
+            <div class="case-metric">Меньше ручной нагрузки • выше качество входящих • более понятный поток</div>
+            <div class="case-note">Вывод: бот работает как фильтр и прогрев, а не просто как форма сбора.</div>
+          </article>
+
+          <article class="case-card reveal">
+            <p class="kicker">Кейс #3</p>
+            <h3>Воронка для закрытого crypto community</h3>
+            <p>Пересобрали путь пользователя от рекламы до входа в закрытое комьюнити и добавили промежуточный этап доверия.</p>
+            <div class="case-metric">Выше конверсия в следующий шаг • более релевантная аудитория • масштабируемая модель</div>
+            <div class="case-note">Вывод: в крипте часто лучше работает “трафик → прогрев → доверие”, а не “трафик → продажа”.</div>
+          </article>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="cta-block reveal">
+          <div class="cta-row">
+            <div>
+              <h2>Покажем, какая воронка подойдёт именно вашему проекту</h2>
+              <p>В Telegram разберём текущую точку, предложим архитектуру запуска и подскажем, какая модель лучше сработает: канал, бот, лидогенерация или комплексная система.</p>
+              <p class="small" style="margin-top:8px;">Напишите нам и получите короткий диагностический разбор.</p>
+            </div>
+            <a class="btn btn-primary" data-tg href="#">Получить разбор →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasks">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Какие задачи закрывает наша система</h2>
+            <p class="sub">
+              Работаем не только на трафик, а на весь путь пользователя от первого касания до нужного результата.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card reveal">
+            <p class="kicker">Задача</p>
+            <h3>Нужен поток подписчиков</h3>
+            <p>Собираем модель, которая даёт ежедневный приток аудитории, а не случайные всплески после запусков.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Задача</p>
+            <h3>Трафик есть, но конверсии слабые</h3>
+            <p>Пересобираем входную логику, оффер и путь пользователя внутри Telegram-воронки.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Задача</p>
+            <h3>Менеджеры перегружены</h3>
+            <p>Подключаем Telegram-бота для квалификации и передаём в ручную работу более тёплую аудиторию.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Задача</p>
+            <h3>Пользователь выходит слишком дорогим</h3>
+            <p>Оптимизируем связку: креатив → вход → Telegram → прогрев, чтобы улучшить экономику результата.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Задача</p>
+            <h3>Маркетинг хаотичный</h3>
+            <p>Строим систему тестирования, аналитики и отбора рабочих гипотез вместо разрозненных запусков.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Задача</p>
+            <h3>Нужна глубокая конверсия</h3>
+            <p>Работаем не только на подписку, но и на заявку, регистрацию, прогрев, вступление в комьюнити и другие целевые действия.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Почему крипто-проекты работают с ALFATRAF</h2>
+            <p class="sub">
+              Мы не продаём “волшебную рекламу”. Мы собираем рабочую систему,
+              в которой каждый этап связан с результатом.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card reveal">
+            <p class="kicker">Преимущество</p>
+            <h3>Crypto-only фокус</h3>
+            <p>Работаем только с крипто-нишей и понимаем её требования к доверию, прогреву и качеству аудитории.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Преимущество</p>
+            <h3>Не только трафик</h3>
+            <p>Закрываем весь путь: источник → Telegram → бот → прогрев → действие.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Преимущество</p>
+            <h3>Системный подход</h3>
+            <p>Строим инфраструктуру роста, а не разовые рекламные запуски без продолжения.</p>
+          </div>
+
+          <div class="card reveal">
+            <p class="kicker">Преимущество</p>
+            <h3>Performance-логика</h3>
+            <p>Смотрим на экономику результата, качество потока и способность системы к масштабированию.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="container">
+        <div class="cta-block reveal">
+          <div class="cta-row">
+            <div>
+              <h2>Как начать работу</h2>
+              <p>
+                Отправьте в Telegram ссылку на проект, вашу цель и краткое описание текущей ситуации.
+                Мы посмотрим, где теряется результат, и предложим возможную архитектуру запуска.
+              </p>
+              <p class="small" style="margin-top:8px;">
+                Подходит для Telegram-каналов, community, analytics, education, signals и crypto services.
+              </p>
+            </div>
+            <a class="btn btn-primary" data-tg href="#">Связаться в Telegram →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>FAQ</h2>
+            <p class="sub">Коротко о формате, воронках, запуске и ожиданиях.</p>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <details>
+            <summary>С какими проектами вы работаете? <span class="chev">⌄</span></summary>
+            <p>Telegram-каналы, трейдинг-комьюнити, education-проекты, аналитика, signal-сервисы, private clubs и другие крипто-направления, где важны качество трафика, прогрев и конверсия.</p>
+          </details>
+
+          <details>
+            <summary>Вы делаете только рекламу? <span class="chev">⌄</span></summary>
+            <p>Нет. Мы можем закрыть весь путь: трафик, Telegram-бот, прогрев, воронка, сегментация и логика перехода к следующему действию.</p>
+          </details>
+
+          <details>
+            <summary>Куда можно вести трафик? <span class="chev">⌄</span></summary>
+            <p>В Telegram-канал, Telegram-бот, прогревающую цепочку, регистрацию, заявку, консультацию или другую точку входа — в зависимости от вашей модели.</p>
+          </details>
+
+          <details>
+            <summary>Есть ли гарантии по цифрам? <span class="chev">⌄</span></summary>
+            <p>Мы гарантируем процесс: аудит, архитектуру, тест гипотез, аналитику и оптимизацию. Финальные цифры зависят от ниши, бюджета, оффера и качества упаковки проекта.</p>
+          </details>
+
+          <details>
+            <summary>Сколько занимает запуск? <span class="chev">⌄</span></summary>
+            <p>Первые тесты обычно запускаются в течение нескольких дней после сбора вводных и согласования архитектуры. Дальше начинается этап улучшения и масштабирования.</p>
+          </details>
+
+          <details>
+            <summary>Что нужно от меня для старта? <span class="chev">⌄</span></summary>
+            <p>Ссылка на проект, описание цели, понимание желаемого результата и готовность быстро согласовывать рабочие гипотезы по креативам, логике входа и воронке.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-block reveal">
+          <div class="cta-row">
+            <div>
+              <h2>Telegram может расти по системе</h2>
+              <p>ALFATRAF — инфраструктура привлечения для крипто-проектов: трафик, Telegram-боты, прогрев и масштабируемые воронки.</p>
+              <p class="small" style="margin-top:8px;">Напишите в Telegram и получите разбор вашей текущей точки.</p>
+            </div>
+            <a class="btn btn-primary" data-tg href="#">Получить разбор в Telegram →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="brand" aria-label="ALFATRAF footer">
+        <span class="logo-wrap" aria-hidden="true" style="width:34px;height:34px;">
+          <img id="logoImg3" alt="ALFATRAF Logo" />
+          <span class="logo-fallback" id="logoFallback3" style="display:none;">A</span>
+        </span>
+        <div>
+          <b>ALFATRAF</b>
+          <small>Crypto Growth Systems</small>
+        </div>
+      </div>
+
+      <div class="small">© <span id="year"></span> ALFATRAF. Все права защищены.</div>
+
+      <a class="btn btn-primary" data-tg href="#">Написать в Telegram →</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll("[data-tg]").forEach(a => {
+      a.setAttribute("href", window.ALFATRAF_TG);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    });
+
+    function bindLogo(imgId, fallbackId){
+      const img = document.getElementById(imgId);
+      const fb = document.getElementById(fallbackId);
+      if(!img || !fb) return;
+      img.src = window.ALFATRAF_LOGO;
+      img.loading = "lazy";
+      img.onerror = () => { img.style.display = "none"; fb.style.display = "inline"; };
+      img.onload  = () => { img.style.display = "block"; fb.style.display = "none"; };
+    }
+
+    bindLogo("logoImg", "logoFallback");
+    bindLogo("logoImg2", "logoFallback2");
+    bindLogo("logoImg3", "logoFallback3");
+
+    const drawer = document.getElementById("drawer");
+    const menuBtn = document.getElementById("menuBtn");
+    const closeDrawer = document.getElementById("closeDrawer");
+    const drawerLinks = document.querySelectorAll(".drawerLink");
+
+    const openDrawer = () => drawer.classList.add("open");
+    const hideDrawer = () => drawer.classList.remove("open");
+
+    menuBtn?.addEventListener("click", openDrawer);
+    closeDrawer?.addEventListener("click", hideDrawer);
+    drawer?.addEventListener("click", (e) => { if(e.target === drawer) hideDrawer(); });
+    drawerLinks.forEach(l => l.addEventListener("click", hideDrawer));
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!prefersReduced){
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if(en.isIntersecting) en.target.classList.add("show");
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("show"));
+    }
+  </script>
+</body>
+</html>
